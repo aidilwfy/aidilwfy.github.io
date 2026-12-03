@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, BookOpen, Check, ExternalLink, Images, Medal, ShieldCheck, Scissors, Smartphone, Trophy } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, ExternalLink, Images, Medal, Play, ShieldCheck, Scissors, Smartphone, Trophy } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useMemo, useState } from "react";
 import { projectFilters, projects } from "@/data/projects";
 import type { Project, ProjectVisualKind, StatusTone } from "@/types";
-import { btn, cn, isConfigured } from "@/lib/utils";
+import { btn, cn, isConfigured, withBase } from "@/lib/utils";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { Modal } from "@/components/ui/Modal";
 import { Reveal, Section } from "@/components/ui/Primitives";
@@ -133,10 +133,12 @@ function FeaturedProject({
   project,
   onOpen,
   onPoster,
+  onVideo,
 }: {
   project: Project;
   onOpen: (p: Project) => void;
   onPoster: () => void;
+  onVideo: () => void;
 }) {
   const highlights = [
     project.roles && { value: String(project.roles.length), label: "user roles" },
@@ -188,6 +190,13 @@ function FeaturedProject({
             Read case study
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </button>
+          {project.video && (
+            <button type="button" onClick={onVideo} aria-haspopup="dialog" className={cn(btn.base, btn.accent, "group")}>
+              <Play className="size-4 fill-current transition-transform group-hover:scale-110" aria-hidden />
+              Watch video
+              {project.video.duration && <span className="text-xs font-normal opacity-80">{project.video.duration}</span>}
+            </button>
+          )}
           {project.poster && (
             <button type="button" onClick={onPoster} aria-haspopup="dialog" className={cn(btn.base, btn.ghost)}>
               <Images className="size-4" aria-hidden />
@@ -234,6 +243,22 @@ function FeaturedProject({
         )}
       </div>
     </article>
+  );
+}
+
+function ProjectVideo({ video, autoPlay }: { video: NonNullable<Project["video"]>; autoPlay?: boolean }) {
+  return (
+    <video
+      controls
+      playsInline
+      autoPlay={autoPlay}
+      preload={autoPlay ? "auto" : "none"}
+      poster={withBase(video.poster)}
+      className="aspect-video w-full rounded-xl bg-slate-900 ring-1 ring-slate-900/10"
+    >
+      <source src={withBase(video.src)} type="video/mp4" />
+      Your browser can&apos;t play this video.
+    </video>
   );
 }
 
@@ -337,6 +362,12 @@ function ProjectDetails({ project }: { project: Project }) {
           <div className="space-y-7">
             <p className="leading-relaxed text-muted">{project.description}</p>
 
+            {project.video && (
+              <Block title="Project video">
+                <ProjectVideo video={project.video} />
+              </Block>
+            )}
+
             {(project.problem || project.solution) && (
               <div className="grid gap-4 sm:grid-cols-2">
                 {project.problem && (
@@ -435,6 +466,8 @@ export function Projects() {
   const [poster, setPoster] = useState<Project | null>(null);
   const close = useCallback(() => setSelected(null), []);
   const closePoster = useCallback(() => setPoster(null), []);
+  const [video, setVideo] = useState<Project | null>(null);
+  const closeVideo = useCallback(() => setVideo(null), []);
 
   const visible = useMemo(
     () => (filter === "all" ? projects : projects.filter((p) => p.filters.includes(filter))),
@@ -477,7 +510,7 @@ export function Projects() {
       </div>
 
       <Reveal key={filter} className="space-y-6">
-        {featured && <FeaturedProject project={featured} onOpen={setSelected} onPoster={() => setPoster(featured)} />}
+        {featured && <FeaturedProject project={featured} onOpen={setSelected} onPoster={() => setPoster(featured)} onVideo={() => setVideo(featured)} />}
         {rest.length > 0 && (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((p) => (
@@ -489,6 +522,17 @@ export function Projects() {
 
       <Modal open={!!selected} onClose={close} labelledBy={selected ? `project-title-${selected.slug}` : ""} wide>
         {selected && <ProjectDetails project={selected} />}
+      </Modal>
+
+      <Modal open={!!video} onClose={closeVideo} labelledBy="video-title" wide>
+        {video?.video && (
+          <div className="p-3 sm:p-4">
+            <h3 id="video-title" className="px-1 pt-1 pb-3 pr-12 font-semibold tracking-tight">
+              {video.video.title}
+            </h3>
+            <ProjectVideo video={video.video} autoPlay />
+          </div>
+        )}
       </Modal>
 
       <Modal open={!!poster} onClose={closePoster} labelledBy="poster-title">

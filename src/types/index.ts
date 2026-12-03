@@ -118,6 +118,8 @@ export interface Project {
   award?: { level: "gold" | "silver" | "bronze"; title: string };
   /** Path inside /public, e.g. "/images/projects/spark.png". */
   thumbnail?: string;
+  /** Promotional / demo video (MP4 in /public), shown as a player in the case study. */
+  video?: { src: string; poster: string; title: string; duration?: string };
   /** Tall promotional poster, shown beside the main project card and in its case study. */
   poster?: { src: string; alt: string; width: number; height: number };
   /** App screens on a transparent background, shown uncropped next to the project title. */

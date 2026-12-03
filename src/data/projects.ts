@@ -53,6 +53,12 @@ export const projects: Project[] = [
       "Demonstrates my interest in solving real-world institutional management problems through technology and digital transformation.",
     status: { label: "Final Year Project · 2026 – 2027", tone: "progress" },
     award: { level: "silver", title: "Silver · National TVET Innovation 2026 · Bronze · VISTA 2026" },
+    video: {
+      src: "/videos/spark-promo.mp4",
+      poster: "/videos/spark-poster-frame.jpg",
+      title: "SPARK — project video",
+      duration: "3:35",
+    },
     mockup: {
       src: "/images/projects/spark-app.png",
       alt: "SPARK mobile app on two phones: the Google sign-in screen and the student home screen with weekly return slots",
