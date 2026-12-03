@@ -77,6 +77,17 @@ export const certificates: Certificate[] = [
   },
   {
     category: "achievement",
+    title: "Bronze Award — SPARK",
+    event: "Pertandingan Inovasi VISTA 2026 · PdP & Digital category · Karnival KVSAS Madani Open Day",
+    issuer: "Majlis Pengarah Kolej Vokasional Zon Selangor / WP Kuala Lumpur",
+    result: "Anugerah Gangsa",
+    date: "25 Nov 2026",
+    image: img("vista-2026-gangsa"),
+    width: 757,
+    height: 1080,
+  },
+  {
+    category: "achievement",
     title: "Runner-up — KVSkills 2024 (Web Technology)",
     event: "Pertandingan KVSkills 2024, college level",
     issuer: "Jabatan Teknologi Maklumat, KV Kuala Selangor",
