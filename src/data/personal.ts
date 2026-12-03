@@ -126,49 +126,44 @@ export const education: EducationEntry[] = [
 /* Development journey — order matters; `date` only when confirmed     */
 /* ------------------------------------------------------------------ */
 export const journey: JourneyMilestone[] = [
+  // Only milestones with a confirmed date (from certificates / resume), in order.
   {
     kind: "study",
     date: "2023",
-    title: "Started my IT studies at KVKS",
-    description: "Building foundations in programming, databases and systems.",
+    title: "Started IT at KVKS",
+    description: "Programming, databases and systems foundations.",
   },
   {
-    kind: "learning",
-    title: "Learning web & app development",
-    description: "HTML, CSS, JavaScript and PHP for the web; Flutter for mobile.",
+    kind: "award",
+    date: "Aug 2024",
+    title: "KVSkills Runner-up",
+    description: "Web Technology, college level.",
   },
   {
     kind: "build",
-    title: "Building academic software projects",
-    description: "Applying system analysis, database design and UI design to real requirements.",
+    date: "2026",
+    title: "Started building SPARK",
+    description: "Final year project (2026 – 2027).",
   },
   {
     kind: "award",
     award: "gold",
+    date: "Oct 2026",
     title: "Gold Award — IVIC",
-    description: "Road to Khatam won Gold at the International Vocational Innovative Competition.",
+    description: "Road to Khatam, international level.",
   },
   {
-    kind: "build",
-    date: "2026 – 2027",
-    title: "Developing SPARK",
-    description: "My final year project — a digital student permission and residence system.",
+    kind: "award",
+    award: "silver",
+    date: "Oct 2026",
+    title: "Silver Award — TVET",
+    description: "SPARK, national level.",
   },
   {
     kind: "award",
     award: "bronze",
-    date: "2026",
-    title: "Bronze Award — VISTA 2026",
-    description: "SPARK was recognised with a Bronze Award at VISTA 2026.",
-  },
-  {
-    kind: "build",
-    title: "Building Laravel web systems",
-    description: "Wafiy's Barbershop — authentication, role dashboards and relational data.",
-  },
-  {
-    kind: "learning",
-    title: "Exploring gamified web apps",
-    description: "CyberQuest — making cybersecurity awareness engaging.",
+    date: "Nov 2026",
+    title: "Bronze Award — VISTA",
+    description: "SPARK, zone level.",
   },
 ];

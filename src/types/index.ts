@@ -57,9 +57,9 @@ export interface JourneyMilestone {
   title: string;
   description: string;
   /** Only fill in when the date is confirmed. */
-  date?: string;
+  date: string;
   kind: "study" | "learning" | "build" | "competition" | "award" | "future";
-  award?: "gold" | "bronze";
+  award?: "gold" | "silver" | "bronze";
 }
 
 /* ------------------------------------------------------------------ */

@@ -1,6 +1,7 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Check } from "lucide-react";
 import Image from "next/image";
 import { education, journey, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
@@ -107,29 +108,53 @@ export function About() {
         </div>
       </Reveal>
 
-      <Reveal className="mt-14">
+      <div className="mt-14">
         <h3 id="journey" className="mb-4 text-sm font-medium text-fg">
           My Development Journey
         </h3>
-        <ol className="glass grid gap-x-10 rounded-2xl px-6 py-1 md:grid-cols-2 [&>li:last-child]:border-b-0 md:[&>li:nth-last-child(2)]:border-b-0">
-          {journey.map((m) => (
-            <li key={m.title} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-line py-3.5">
-              <span
-                className={cn(
-                  "text-sm",
-                  m.award === "gold" ? "text-gold" : m.award === "bronze" ? "text-bronze" : "text-subtle",
+        {/* Horizontal timeline: scrolls sideways on small screens, fits in one row on large ones */}
+        <ol className="-mx-5 flex snap-x snap-mandatory scroll-px-5 items-stretch overflow-x-auto px-5 pb-3 md:scroll-px-0 md:mx-0 md:px-0 lg:overflow-visible">
+          {journey.map((m, i) => {
+            const dot =
+              m.award === "gold"
+                ? "bg-amber-500 ring-amber-200"
+                : m.award === "silver"
+                  ? "bg-slate-400 ring-slate-200"
+                  : m.award === "bronze"
+                    ? "bg-orange-600 ring-orange-200"
+                    : "bg-accent ring-blue-200";
+            const dateColor =
+              m.award === "gold"
+                ? "text-gold"
+                : m.award === "silver"
+                  ? "text-slate-600"
+                  : m.award === "bronze"
+                    ? "text-bronze"
+                    : "text-accent";
+            return (
+              <li key={m.title} className="flex shrink-0 snap-start items-center lg:min-w-0 lg:flex-1 lg:shrink">
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.4, delay: i * 0.08, ease: "easeOut" }}
+                  className="glass flex h-full w-40 flex-col rounded-2xl p-4 lg:w-full"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className={cn("size-2.5 shrink-0 rounded-full ring-4", dot)} aria-hidden />
+                    <span className={cn("text-xs font-semibold tabular-nums", dateColor)}>{m.date}</span>
+                  </span>
+                  <p className="mt-2.5 text-sm leading-snug font-semibold">{m.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{m.description}</p>
+                </motion.div>
+                {i < journey.length - 1 && (
+                  <ArrowRight className="mx-1.5 size-4 shrink-0 text-accent/60" aria-hidden />
                 )}
-              >
-                {m.date ?? "—"}
-              </span>
-              <div>
-                <p className="text-sm font-medium">{m.title}</p>
-                <p className="mt-0.5 text-sm text-muted">{m.description}</p>
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ol>
-      </Reveal>
+      </div>
     </Section>
   );
 }
