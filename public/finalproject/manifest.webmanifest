@@ -1,0 +1,15 @@
+{
+  "name": "Pengembara Hikayat",
+  "short_name": "Hikayat",
+  "lang": "ms",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#17150f",
+  "theme_color": "#17150f",
+  "description": "Permainan kad hikayat legenda Malaysia.",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
+
