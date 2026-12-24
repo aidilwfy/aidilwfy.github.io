@@ -30,6 +30,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "JavaScript", core: true, note: "Interactivity and client-side behaviour." },
       { name: "Responsive Web Design" },
       { name: "Tailwind CSS" },
+      { name: "WordPress" },
     ],
   },
   {

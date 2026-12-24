@@ -33,6 +33,7 @@ import {
   siPython,
   siSupabase,
   siTailwindcss,
+  siWordpress,
   siXampp,
   type SimpleIcon,
 } from "simple-icons";
@@ -49,6 +50,7 @@ const brands: Record<string, SimpleIcon> = {
   laravel: siLaravel,
   "blade templates": siLaravel,
   "tailwind css": siTailwindcss,
+  wordpress: siWordpress,
   mysql: siMysql,
   supabase: siSupabase,
   flutter: siFlutter,
