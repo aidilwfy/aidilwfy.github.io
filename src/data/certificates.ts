@@ -98,6 +98,16 @@ export const certificates: Certificate[] = [
   },
   {
     category: "achievement",
+    title: "Digital Competency Score — Digital Advance",
+    event: "Sijil Pengiktirafan · SMK Raja Muda Musa",
+    issuer: "MDEC · Ministry of Education Malaysia",
+    result: "Digital Advance",
+    image: img("mdec-digital-competency"),
+    width: 1015,
+    height: 1400,
+  },
+  {
+    category: "achievement",
     title: "Academic Excellence — SKM3 Examination 2025",
     event: "Kecemerlangan di dalam Peperiksaan Tahun 2025",
     issuer: "Surau Ar-Raudhah Seksyen 5, Kota Puteri",
