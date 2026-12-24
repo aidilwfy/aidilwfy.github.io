@@ -126,44 +126,27 @@ export const education: EducationEntry[] = [
 /* Development journey — order matters; `date` only when confirmed     */
 /* ------------------------------------------------------------------ */
 export const journey: JourneyMilestone[] = [
-  // Only milestones with a confirmed date (from certificates / resume), in order.
+  {
+    kind: "learning",
+    date: "2022",
+    title: "First started programming in Python",
+  },
   {
     kind: "study",
     date: "2023",
-    title: "Started IT at KVKS",
-    description: "Programming, databases and systems foundations.",
+    title: "Pursued Certificate in Database Management System and Web Application Technology",
+    description: "KVKS",
   },
   {
-    kind: "award",
-    date: "Aug 2024",
-    title: "KVSkills Runner-up",
-    description: "Web Technology, college level.",
-  },
-  {
-    kind: "build",
-    date: "2026",
-    title: "Started building SPARK",
-    description: "Final year project (2026 – 2027).",
+    kind: "study",
+    date: "2025",
+    title: "Pursued Diploma in Computing Technology",
+    description: "KVKS",
   },
   {
     kind: "award",
     award: "gold",
-    date: "Oct 2026",
-    title: "Gold Award — IVIC",
-    description: "Road to Khatam, international level.",
-  },
-  {
-    kind: "award",
-    award: "silver",
-    date: "Oct 2026",
-    title: "Silver Award — TVET",
-    description: "SPARK, national level.",
-  },
-  {
-    kind: "award",
-    award: "bronze",
-    date: "Nov 2026",
-    title: "Bronze Award — VISTA",
-    description: "SPARK, zone level.",
+    date: "2026",
+    title: "Won my first innovation competition",
   },
 ];

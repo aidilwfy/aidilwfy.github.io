@@ -55,7 +55,7 @@ export interface Certificate {
 
 export interface JourneyMilestone {
   title: string;
-  description: string;
+  description?: string;
   /** Only fill in when the date is confirmed. */
   date: string;
   kind: "study" | "learning" | "build" | "competition" | "award" | "future";

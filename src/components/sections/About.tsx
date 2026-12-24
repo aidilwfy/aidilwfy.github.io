@@ -138,14 +138,14 @@ export function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.4, delay: i * 0.08, ease: "easeOut" }}
-                  className="glass flex h-full w-40 flex-col rounded-2xl p-4 lg:w-full"
+                  className="glass flex h-full w-56 flex-col rounded-2xl p-4 lg:w-full"
                 >
                   <span className="flex items-center gap-2">
                     <span className={cn("size-2.5 shrink-0 rounded-full ring-4", dot)} aria-hidden />
                     <span className={cn("text-xs font-semibold tabular-nums", dateColor)}>{m.date}</span>
                   </span>
                   <p className="mt-2.5 text-sm leading-snug font-semibold">{m.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">{m.description}</p>
+                  {m.description && <p className="mt-1 text-xs leading-relaxed text-muted">{m.description}</p>}
                 </motion.div>
                 {i < journey.length - 1 && (
                   <ArrowRight className="mx-1.5 size-4 shrink-0 text-accent/60" aria-hidden />
