@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, BookOpen, Check, ExternalLink, Images, Medal, Play, ShieldCheck, Scissors, Smartphone, Trophy } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, ExternalLink, Images, Medal, Play, ShieldCheck, Scissors, Smartphone, Trophy } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useMemo, useState } from "react";
 import { projectFilters, projects } from "@/data/projects";
@@ -110,7 +110,7 @@ function ProjectCover({ project, className }: { project: Project; className?: st
   return (
     <div className={cn("relative overflow-hidden bg-gradient-to-br", theme.bg, className)}>
       {project.thumbnail ? (
-        <Image src={project.thumbnail} alt={`${project.title} screenshot`} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+        <Image src={project.thumbnail} alt={`${project.title} screenshot`} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover object-left-top" />
       ) : (
         <>
           <Icon aria-hidden className={cn("absolute -right-6 -bottom-8 size-44 opacity-[0.08]", theme.fg)} strokeWidth={1.25} />
@@ -271,11 +271,19 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Projec
     <article className="glass group flex flex-col overflow-hidden rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/10">
       <div className="relative">
         <ProjectCover project={project} className="aspect-[16/9]" />
-        <div className="absolute top-3 left-3">
-          <StatusBadge status={project.status} />
-        </div>
+        {!project.thumbnail && (
+          <div className="absolute top-3 left-3">
+            <StatusBadge status={project.status} />
+          </div>
+        )}
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col border-t border-line p-5">
+        {/* Below the picture, so the badge never covers a screenshot */}
+        {project.thumbnail && (
+          <div className="mb-3">
+            <StatusBadge status={project.status} />
+          </div>
+        )}
         <p className="text-xs font-medium text-subtle">{project.category}</p>
         <h3 className="mt-1 text-lg font-semibold tracking-tight">{project.title}</h3>
         {project.award && <AwardBadge award={project.award} className="mt-2 self-start" />}
@@ -325,6 +333,74 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
+/** Real screenshots with thumbnails and previous / next buttons. */
+function ScreenshotGallery({ title, shots }: { title: string; shots: NonNullable<Project["screenshots"]> }) {
+  const [index, setIndex] = useState(0);
+  const shot = shots[index];
+  const step = (by: number) => setIndex((i) => (i + by + shots.length) % shots.length);
+  const arrow =
+    "absolute top-1/2 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/95 text-fg shadow-md ring-1 ring-slate-900/10 transition hover:bg-white";
+  return (
+    <div role="group" aria-label={`${title} screenshots`} className="bg-gradient-to-br from-blue-100 via-sky-50 to-indigo-100 px-4 pt-16 pb-4 sm:px-8">
+      <div className="relative">
+        <a
+          href={withBase(shot.src)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open full-size screenshot: ${shot.caption}`}
+          className="relative block aspect-[2/1] cursor-zoom-in"
+        >
+          <Image
+            key={shot.src}
+            loading="eager"
+            src={shot.src}
+            alt={`${title}: ${shot.caption}`}
+            width={shot.width}
+            height={shot.height}
+            sizes="(min-width: 896px) 832px, 100vw"
+            className="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full rounded-lg shadow-xl ring-1 shadow-slate-900/10 ring-slate-900/10"
+          />
+        </a>
+        {shots.length > 1 && (
+          <>
+            <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot" className={cn(arrow, "-left-2 sm:-left-4")}>
+              <ChevronLeft className="size-5" aria-hidden />
+            </button>
+            <button type="button" onClick={() => step(1)} aria-label="Next screenshot" className={cn(arrow, "-right-2 sm:-right-4")}>
+              <ChevronRight className="size-5" aria-hidden />
+            </button>
+          </>
+        )}
+      </div>
+      <p aria-live="polite" className="mt-3 text-center text-sm text-muted">
+        {shot.caption}
+        <span className="ml-2 text-xs text-subtle tabular-nums">
+          {index + 1} / {shots.length}
+        </span>
+      </p>
+      {shots.length > 1 && (
+        <div className="mt-3 flex justify-center gap-2">
+          {shots.map((s, i) => (
+            <button
+              key={s.src}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Show screenshot: ${s.caption}`}
+              aria-current={i === index}
+              className={cn(
+                "relative aspect-[2/1] w-20 min-w-0 cursor-pointer overflow-hidden rounded-md ring-2 transition",
+                i === index ? "ring-accent" : "opacity-70 ring-white hover:opacity-100",
+              )}
+            >
+              <Image src={s.src} alt="" fill sizes="80px" className="object-cover object-top" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ProjectDetails({ project }: { project: Project }) {
   return (
     <div>
@@ -341,6 +417,8 @@ function ProjectDetails({ project }: { project: Project }) {
               className="h-auto w-full max-w-xs drop-shadow-2xl"
             />
           </div>
+        ) : project.screenshots?.length ? (
+          <ScreenshotGallery title={project.title} shots={project.screenshots} />
         ) : (
           <ProjectCover project={project} className="aspect-[16/6]" />
         )}

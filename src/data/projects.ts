@@ -79,6 +79,12 @@ export const projects: Project[] = [
     category: "Web Development · Full-Stack Web Application",
     filters: ["web"],
     visual: "dashboard",
+    thumbnail: "/images/projects/barbershop-dashboard.webp",
+    screenshots: [
+      { src: "/images/projects/barbershop-dashboard.webp", caption: "Barber dashboard", width: 1520, height: 776 },
+      { src: "/images/projects/barbershop-appointments.webp", caption: "Appointment list", width: 1520, height: 776 },
+      { src: "/images/projects/barbershop-details.webp", caption: "Appointment details", width: 1520, height: 776 },
+    ],
     summary:
       "A web-based barbershop management platform designed to streamline appointment scheduling, customer management, barber administration, and service management.",
     description:
@@ -115,6 +121,14 @@ export const projects: Project[] = [
     category: "Innovation · Educational Technology",
     filters: ["innovation"],
     visual: "reading",
+    thumbnail: "/images/projects/khatam-dashboard.webp",
+    screenshots: [
+      { src: "/images/projects/khatam-dashboard.webp", caption: "Student dashboard", width: 1366, height: 678 },
+      { src: "/images/projects/khatam-reading.webp", caption: "Reading with voice assessment", width: 1350, height: 678 },
+      { src: "/images/projects/khatam-progress.webp", caption: "Progress and reading history", width: 1366, height: 678 },
+      { src: "/images/projects/khatam-profile.webp", caption: "Student profile", width: 1366, height: 678 },
+      { src: "/images/projects/khatam-login.webp", caption: "Log in page", width: 1366, height: 678 },
+    ],
     summary:
       "An educational innovation project designed to encourage and support Quran reading progress through a digital and engaging learning experience.",
     description:
@@ -137,6 +151,11 @@ export const projects: Project[] = [
     category: "Web Application · Gamified Cybersecurity Education",
     filters: ["web"],
     visual: "game",
+    thumbnail: "/images/projects/cyberquest-home.webp",
+    screenshots: [
+      { src: "/images/projects/cyberquest-home.webp", caption: "Landing page", width: 1440, height: 826 },
+      { src: "/images/projects/cyberquest-features.webp", caption: "Feature overview", width: 1440, height: 674 },
+    ],
     summary:
       "A gamified cybersecurity awareness platform designed to help the general public understand digital security through interactive learning experiences.",
     description:
